@@ -1,0 +1,73 @@
+{
+  "iteration": 1,
+  "mode": "generate",
+  "summary": "All 13 artifacts (4 backend test files / 9 tests + 5 browser checks) passed across the 8 acceptance criteria. No bugs found.",
+  "passed": 13,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [],
+  "retest_needed": false,
+  "checks": [
+    {
+      "criterion": "Admin Data Jemaat shows counts only, no personal data",
+      "name": "test_tscheck_data_jemaat_sektor.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "GET /api/members -> 404; PUT /api/sektor-data (Damai +3L/+2P) -> 200, GET /api/stats sektor.jiwa reflects delta, then restored; PUT /api/sektor-data with baptis=50 > jiwa=1 -> 400 'melebihi jumlah jiwa'. 4/4 tests passed."
+    },
+    {
+      "criterion": "Admin Data Jemaat shows counts only, no personal data",
+      "name": "admin-data-jemaat-counts-only",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "/admin/data-jemaat shows per-sektor table (KK/L/P/Jiwa/Baptis/Sidi/usia groups), privacy note 'tidak ada nama, NIK, atau No. KK' visible; Damai baptis=20 > jiwa=8 turns input red (ring-destructive/30) and disables Simpan; fixed value saves with toast 'Data jemaat disimpan'; /statistik table-sektor row for Damai shows jiwa=8; GET /api/members -> 404. Cleaned up by resetting Damai to 0 and saving."
+    },
+    {
+      "criterion": "Jadwal: Ibadah Wadah Perempuan and Wadah Laki-laki are per sektor",
+      "name": "jadwal-wadah-per-sektor",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Admin add-jadwal dialog: kategori 'Ibadah Wadah Perempuan' + sektor 'Damai', blank judul -> auto-named 'Ibadah Wadah Perempuan — Sektor Damai'; 'Ibadah Wadah Laki-laki' + 'Tigris' -> 'Ibadah Wadah Laki-laki — Sektor Tigris'; 'Ibadah Minggu' shows no sektor field; SMTPI 'Tunas' shows sektor+jenjang, 'Sekolah Minggu' shows neither. Both created rows deleted at end of check; verified empty via GET /api/jadwal."
+    },
+    {
+      "criterion": "WhatsApp notification settings in admin",
+      "name": "test_tscheck_wa_recipients.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "POST /api/wa/recipients normalizes 081234500011 -> +6281234500011, response has no apikey/apikey_enc field, GET listing text excludes the plaintext key; POST with phone '12345' -> 422; PUT with blank apikey keeps old key and updates nama; DELETE -> 204 and row gone from listing. 4/4 tests passed."
+    },
+    {
+      "criterion": "WhatsApp notification settings in admin",
+      "name": "admin-whatsapp-recipient-crud",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "/admin/whatsapp shows CallMeBot activation guide (3-step 'Cara Mengaktifkan'); invalid phone '12345' shows toast 'Nomor WhatsApp tidak valid, contoh: 081234567890 atau +6281234567890'; valid add shows row with +6281234567890, fake key never shown in UI or in GET /api/wa/recipients body; edit with blank key keeps key and updates nama (toast 'Penerima diperbarui'); 'Kirim Tes' shows toast/row status 'Kode API salah atau belum aktif untuk nomor ini' (expected with fake key per spec_deviations); delete with confirm removes the row (toast 'Penerima dihapus'). Row cleaned up by the check itself."
+    },
+    {
+      "criterion": "Jadwal changes trigger WhatsApp notification",
+      "name": "test_tscheck_jadwal_wa_notify.py",
+      "lane": "backend",
+      "status": "passed",
+      "evidence": "With a tscheck wa_recipient (fake key) enabled: POST /api/jadwal -> 201, then GET /api/wa/logs within ~10s shows a 'create' entry with info 'Kode API salah atau belum aktif untuk nomor ini' (ok=false, expected per spec_deviations); PUT /api/jadwal/{id} -> 'update' log appears; DELETE /api/jadwal/{id} -> 204 and 'delete' log appears. 1/1 test passed. wa_logs residue (no DELETE endpoint exists) removed via direct targeted Mongo cleanup filtered by this run's judul/penerima."
+    },
+    {
+      "criterion": "Page headings use Title Case / Brand 'Jemaat GPM Toisapu'",
+      "name": "brand-and-titles",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Verified (both on localhost:3000 and the public preview URL) header/hero/footer brand text, document title starts with 'Jemaat GPM Toisapu'; headings 'Mari Bersekutu Bersama Kami' (home), 'Statistik Warga Jemaat', 'Mari Beribadah Bersama', 'Kabar & Pengumuman Mingguan', 'Cerita Pelayanan Jemaat', 'Perjalanan Iman Jemaat', 'Temukan Kami' are all present and title-cased; /profil has no 'Misi' text anywhere, profil-foto-gereja bounding width <= 715px (not upscaled); login page and admin sidebar both show 'Jemaat GPM Toisapu'; admin 'Data Jemaat per Sektor' heading confirmed."
+    },
+    {
+      "criterion": "Core regressions",
+      "name": "core-regressions-public-pages",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Navigated /, /profil, /statistik, /majelis, /jadwal, /warta, /berita — zero failed HTTP responses (401 from /api/auth/me excluded by design) across all pages; admin login (admin@gpmtoisapu.org) reaches /admin dashboard 'Dasbor Admin Jemaat', logout via admin-logout-button returns to /login."
+    }
+  ],
+  "notes": [
+    "Pre-existing non-empty 'Berita Kegiatan' count (1) was observed on the admin dashboard despite the briefing stating all collections are empty — not touched, not treated as a bug (out of scope for the acceptance_matrix, likely residual from prior manual testing/dev).",
+    "GET /api/wa/logs has no corresponding DELETE endpoint; test-created log rows were removed via a one-off, narrowly-filtered Mongo delete (penerima LIKE 'tscheck-wa*') as allowed cleanup of the agent's own fixtures — no seed/user data was touched.",
+    "Final verified state: /api/jadwal=[], /api/wa/recipients=[], wa_logs=0, sektor_data all sektor reset to original values (all zero), matching the pre-test empty state."
+  ]
+}

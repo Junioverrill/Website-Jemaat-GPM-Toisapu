@@ -1,0 +1,184 @@
+{
+  "theme": "light",
+  "archetype": "ORGANIC & EARTHY (Trust, Growth, Calm) with Modern Warm Sanctuary Elegance",
+  "typography": {
+    "font_heading": "'Lora Variable', serif",
+    "font_sans": "'Plus Jakarta Sans Variable', sans-serif",
+    "font_mono": "'JetBrains Mono Variable', monospace",
+    "scale_px": {
+      "display": 56,
+      "h1": 42,
+      "h2": 32,
+      "h3": 24,
+      "body": 16,
+      "caption": 14
+    },
+    "letter_spacing": {
+      "display": "-0.025em",
+      "h1": "-0.02em",
+      "h2": "-0.015em",
+      "labels": "0.12em"
+    },
+    "font_import": "@import \"@fontsource-variable/lora\";\n@import \"@fontsource-variable/plus-jakarta-sans\";"
+  },
+  "colors": {
+    "surfaces": [
+      {
+        "name": "page",
+        "kind": "solid",
+        "bg": "#FAF7F2",
+        "on_bg": "#241F1A",
+        "on_bg_muted": "#6E6258",
+        "roles": {
+          "link": "#964F2D",
+          "error": "#B91C1C",
+          "success": "#2D6A4F",
+          "warning": "#B45309"
+        }
+      },
+      {
+        "name": "panel",
+        "kind": "solid",
+        "bg": "#FFFFFF",
+        "on_bg": "#241F1A",
+        "on_bg_muted": "#70645B",
+        "roles": {
+          "border": "#E8E2D9",
+          "hover_bg": "#F5EFE6"
+        }
+      },
+      {
+        "name": "panel_warm",
+        "kind": "solid",
+        "bg": "#F2EBE0",
+        "on_bg": "#221E1A",
+        "on_bg_muted": "#63584F"
+      },
+      {
+        "name": "hero",
+        "kind": "image",
+        "contrast_against": "#181411",
+        "guarantee": "scrim: linear-gradient(180deg, rgba(20,16,13,0.85) 0%, rgba(35,27,22,0.72) 60%, rgba(250,247,242,1) 100%)",
+        "on_bg": "#FFFFFF",
+        "on_bg_muted": "#E2D9CE",
+        "roles": {
+          "link": "#F4A261",
+          "accent_badge": "#DDA15E"
+        }
+      },
+      {
+        "name": "inverse",
+        "kind": "solid",
+        "bg": "#1F1A15",
+        "on_bg": "#FDFBF7",
+        "on_bg_muted": "#C2B6A8",
+        "roles": {
+          "border": "#3A3128",
+          "link": "#E9C46A"
+        }
+      },
+      {
+        "name": "admin_sidebar",
+        "kind": "solid",
+        "bg": "#2B231D",
+        "on_bg": "#FDFBF7",
+        "on_bg_muted": "#B5A799",
+        "roles": {
+          "active_bg": "#3D322A",
+          "active_text": "#FDFBF7",
+          "active_border": "#C27845"
+        }
+      },
+      {
+        "name": "admin_content",
+        "kind": "solid",
+        "bg": "#F8F5F0",
+        "on_bg": "#221C18",
+        "on_bg_muted": "#685E55"
+      },
+      {
+        "name": "badge_earth_olive",
+        "kind": "solid",
+        "bg": "#E8ECE1",
+        "on_bg": "#2D472C",
+        "on_bg_muted": "#446342"
+      },
+      {
+        "name": "badge_earth_terracotta",
+        "kind": "solid",
+        "bg": "#FBEAE2",
+        "on_bg": "#87381A",
+        "on_bg_muted": "#A24823"
+      },
+      {
+        "name": "badge_earth_ochre",
+        "kind": "solid",
+        "bg": "#FEF3D6",
+        "on_bg": "#7C5205",
+        "on_bg_muted": "#96660C"
+      },
+      {
+        "name": "glass_header",
+        "kind": "glass",
+        "contrast_against": "#FAF7F2",
+        "guarantee": "backdrop-blur-md bg-[#FAF7F2]/85 border-b border-[#E8E2D9]/80",
+        "on_bg": "#241F1A",
+        "on_bg_muted": "#6E6258"
+      }
+    ],
+    "accent": "#964F2D",
+    "on_accent": "#FFFFFF",
+    "accent_secondary": "#3B5A45",
+    "on_accent_secondary": "#FFFFFF",
+    "accent_warm_gold": "#C27845",
+    "border_subtle": "#E8E2D9",
+    "border_strong": "#CFBEAB"
+  },
+  "entry_surfaces": {
+    "/": "split hero with warm church imagery overlay, welcoming congregational identity and live upcoming schedule cards above fold",
+    "/profil": "editorial column layout with sanctuary imagery, history timeline of GPM Toisapu, vision mission cards, and contact coordinates",
+    "/statistik": "interactive dashboard with summary metric cards, Recharts visualizations for KK, jiwa, sektor distribution, and gender demographics",
+    "/majelis": "structured grid of Pengurus Harian Majelis Jemaat (PHMJ) with official portrait cards, pastoral roles, and ministry assignments",
+    "/jadwal": "filtered multi-tab schedule list (Ibadah Minggu, Sektor, Wadah Pelayanan) with countdown clock and live status tags",
+    "/warta": "chronological digital bulletin board with dual-mode preview (interactive rich content and PDF document download)",
+    "/berita": "modern editorial magazine grid with category filters, cover photos, and full activity story reader",
+    "/login": "warm sanctuary split login with GPM Toisapu insignia & motivational scripture left, secure credentials panel right",
+    "/admin": "dual-tone administration dashboard with responsive sidebar, live stats, quick status updates, and comprehensive CRUD modules"
+  },
+  "image_urls": {
+    "hero_congregation": "https://images.unsplash.com/photo-1759127481171-30a27de310ad?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzOTB8MHwxfHNlYXJjaHwzfHxjaHVyY2glMjBjb25ncmVnYXRpb24lMjB3b3JzaGlwfGVufDB8fHx8MTc5Mjg0MjQ0MXww&ixlib=rb-4.1.0&q=85",
+    "church_exterior_building": "https://images.unsplash.com/photo-1774370793432-97c9d68517ec?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwxfHxpbmRvbmVzaWFuJTIwY2h1cmNoJTIwY29tbXVuaXR5fGVufDB8fHx8MTc5Mjg0MjQ0MXww&ixlib=rb-4.1.0&q=85",
+    "worship_fellowship": "https://images.pexels.com/photos/35360219/pexels-photo-35360219.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "choir_praise": "https://images.pexels.com/photos/7568524/pexels-photo-7568524.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "youth_community": "https://images.unsplash.com/photo-1600288480699-0b0d8a456dd8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzOTB8MHwxfHNlYXJjaHwxfHxjaHVyY2glMjBjb25ncmVnYXRpb24lMjB3b3JzaGlwfGVufDB8fHx8MTc5Mjg0MjQ0MXww&ixlib=rb-4.1.0&q=85",
+    "service_fellowship_large": "https://images.pexels.com/photos/29422232/pexels-photo-29422232.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+  },
+  "layout_patterns": {
+    "public_shell": "Sticky frosted glass header with brand logo & navigation + dynamic mobile drawer, main container with max-w-7xl px-4 sm:px-6 lg:px-8 py-8, and deep-warm earthy footer with quick contacts & service hours",
+    "admin_shell": "Sidebar navigation (collapsible on mobile, fixed 260px on desktop) with active route indicator + top appbar showing logged-in admin details, quick stats badge, and instant preview link",
+    "bento_home": "Tetris Grid on Beranda: Hero banner (col-span-8), Ibadah Minggu Terdekat card with live badge (col-span-4), Quick Stats highlight (col-span-4), Warta Terkini preview with PDF trigger (col-span-4), Berita Terbaru carousel (col-span-4)",
+    "charts_layout": "2x2 responsive analytics grid on /statistik: Total Jemaat & KK metrics top bar, Sektor breakdown bar chart, Gender pie chart, and Age group distribution",
+    "org_chart_majelis": "Hierarchical card grid: Ketua Majelis Jemaat (Hero center top), Wakil Ketua & Sekretaris & Bendahara (Tier 2), Ketua-Ketua Seksi Pelayanan (Tier 3 grid)"
+  },
+  "motion_and_interactions": {
+    "page_transitions": "Subtle fade-in and upward slide (motion/react y: 12 -> 0, opacity: 0 -> 1, duration: 0.35s)",
+    "card_hover": "Hover lift translateY(-3px) with subtle warm shadow (shadow-[0_12px_28px_rgba(36,31,26,0.08)]) and border-color darkening to accent terracotta/olive",
+    "filter_tabs": "Smooth spring-based active tab indicator with layoutId='active-tab'",
+    "interactive_features": "Real-time search & sector filtering on schedules and news, dynamic PDF viewer / downloader modal, interactive Recharts tooltips with custom earth-tone badge styling, instant stats calculator, quick copy liturgical readings"
+  },
+  "accessibility_and_ui_rules": {
+    "locale_formatting": "Indonesian locale (id-ID): Date in 'EEEE, dd MMMM yyyy', number formatting with dot thousand separator (e.g. 1.250 Jiwa, 342 KK)",
+    "data_testid_convention": "All interactive elements (buttons, links, search inputs, modal triggers, form controls, admin CRUD actions) MUST provide kebab-case role-based data-testid (e.g., data-testid='nav-jadwal-link', data-testid='admin-add-warta-btn', data-testid='filter-sektor-select')",
+    "contrast_compliance": "Strict APCA/WCAG AA compliance: primary button has #FFFFFF text over #964F2D (terracotta) or #3B5A45 (deep sage); secondary badges use dark muted tone over tinted soft earth background",
+    "focus_states": "Visible focus ring: focus-visible:ring-2 focus-visible:ring-[#964F2D] focus-visible:ring-offset-2",
+    "touch_targets": "Minimum 44px x 44px clickable areas on mobile buttons and navigation links"
+  },
+  "instructions_to_main_agent": [
+    "Build the complete GPM Toisapu web application with dual access: Public Congregation Portal and Admin CMS Dashboard.",
+    "Implement comprehensive seed data in backend/seed.py: Church profile, 6 Sektors (Sektor I s/d VI), realistic aggregated statistics (total ~1,250 jiwa, 320 KK, gender ratio, age clusters), PHMJ Majelis structure with realistic photos and ministry roles, weekly Ibadah schedules with filter categories, 4+ rich Warta Jemaat editions with downloadable PDF data URL / attachments, and 5+ Berita Kegiatan with cover photos.",
+    "Implement single admin account with email/password authentication (e.g., admin@gpm-toisapu.org) and full CRUD capabilities for: Profil Jemaat, Dataset Anggota Jemaat (tabular data with Add/Edit/Delete/Search/Filter), Majelis Members (with photo upload/URL), Jadwal Ibadah, Warta Jemaat (text content + PDF file/link), and Berita Kegiatan.",
+    "Ensure Public Statistics page displays summary aggregated charts only (no individual private data leaked), while Admin Data Jemaat provides full member table management.",
+    "Follow the warm sanctuary Organic & Earthy aesthetic strictly: use Lora for headings, Plus Jakarta Sans for UI body, terracotta (#964F2D) and deep forest sage (#3B5A45) accents over soft warm paper background (#FAF7F2).",
+    "Include data-testid on every interactive button, modal trigger, tab switch, filter dropdown, and admin table action."
+  ]
+}
